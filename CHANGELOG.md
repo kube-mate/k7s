@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.7.8 (2026-11-29)
+
+- **迁移：代码托管移至 kube-mate 组织。** 九仓（hub + 8 子仓）整体从 `yi-nology` 迁至
+  `github.com/kube-mate/*`：Cargo git 依赖、hub CI 跨仓组装与 `[patch]` 对齐、发布工作流、
+  Docker 镜像（`ghcr.io/kube-mate/k7s`）、install.sh 与文档全部指向新地址；旧地址经
+  GitHub 301 跳转仍可访问，本地既有 remote 无需立刻修改。各仓同时启用漏洞告警与
+  Dependabot 安全更新。
+- **修复：发布资产版本号与 tag 脱节。** v0.7.6 / v0.7.7 发版时版本线字段未同步，资产被打成
+  `k7s-0.7.5-*`，install.sh 按 tag 版本拼文件名后 404。本次版本线（Cargo.toml /
+  tauri.conf.json / package.json）统一对齐 0.7.8，install.sh 与 `releases/download` 资产名
+  恢复一致；移动端壳的 tauri.conf.json 版本一并从 0.5.2 对齐进版本线。
+- **修复：Web 版快速开始下载地址。** 发布流水线新增稳定名资产 `k7s-web-linux-x86_64-static`
+  （= x86_64 musl 静态二进制的版本无关别名，含 .sha256），README 的
+  `releases/latest/download/...` 一键命令现在真实可用。
+- 版本线：`deps / core / commands / server / desktop / ios / android / frontend` 全部与 hub
+  打 v0.7.8 tag（九仓本次均有改动）；versions.lock 已刷新到各仓 main。
+
 ## v0.7.7 (2026-10-31)
 
 - **新增：web 模式按登录隔离集群连接。** 此前 `k7s-web` 全进程共用一个连接，任何

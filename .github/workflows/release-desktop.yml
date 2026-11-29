@@ -305,6 +305,13 @@ jobs:
           cd ..
           (shasum -a 256 "k7s-web-${VER}-linux-${SUFFIX}-musl" > "k7s-web-${VER}-linux-${SUFFIX}-musl.sha256" \
             || sha256sum "k7s-web-${VER}-linux-${SUFFIX}-musl" > "k7s-web-${VER}-linux-${SUFFIX}-musl.sha256")
+          # Stable-name alias kept version-free so the README one-liner
+          # (releases/latest/download/k7s-web-linux-x86_64-static) always resolves.
+          if [ "${SUFFIX}" = "x86_64" ]; then
+            cp "k7s-web-${VER}-linux-${SUFFIX}-musl" "k7s-web-linux-x86_64-static"
+            (shasum -a 256 "k7s-web-linux-x86_64-static" > "k7s-web-linux-x86_64-static.sha256" \
+              || sha256sum "k7s-web-linux-x86_64-static" > "k7s-web-linux-x86_64-static.sha256")
+          fi
         working-directory: k7s-server
 
       - name: upload k7s-web (musl static)
@@ -314,5 +321,7 @@ jobs:
           files: |
             k7s-server/../k7s-web-*-linux-*-musl
             k7s-server/../k7s-web-*-linux-*-musl.sha256
+            k7s-server/../k7s-web-linux-x86_64-static
+            k7s-server/../k7s-web-linux-x86_64-static.sha256
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
