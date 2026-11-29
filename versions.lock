@@ -7,18 +7,18 @@
 # Update after every `make sync-repos` run — the values are simply each
 # repo's current main tip:
 #   for r in deps core commands server desktop ios android frontend; do
-#     echo "$r $(git ls-remote https://github.com/yi-nology/k7s-$r.git refs/heads/main | cut -f1)"
+#     echo "$r $(git ls-remote https://github.com/kube-mate/k7s-$r.git refs/heads/main | cut -f1)"
 #   done
 #
 # A missing/empty pin makes that checkout fall back to the default branch,
 # so a stale lock degrades to the old behavior instead of failing the build.
 # The release workflows intentionally do NOT pin — a release should build
 # from each repo's current main.
-deps 78d9d444d2791deae9017f4ccd4e10ac0de1bd2e
-core 109df41b907f5f599169504cfbc31e11e6b8f25c
-commands 36ce15c9dde793f3b8b3bfc02ad467299b94b593
-server 5b45c54699f0f588371612ce07b2a1979ec01b71
-desktop 1b34d33dd9f9f925e77896201cf610e974d5df60
-ios 9a8d1b018bb64a6726915c7fa404c1a89682b726
-android daa5f86acbe3b7072dcaa8f35593b10e609d627b
-frontend b00c1080362395e013659ac527b41fcd324e9665
+deps c5f29614477e8ce450533a9037309e56d1827cdb
+core d5d8688f4ee6ffd6294cb644be4e765d721dca26
+commands 2b761756517c865a91dfbcea88f3898fb916fe0b
+server 0838f383f24bbdeb71cf4c106e69e8b54586d220
+desktop 3a6a6f39f62c5c9ca5b006e1c3ad062cf90ea445
+ios 5aa845029b195d866694ed9515f96dacd850d0c6
+android ac373b9434e3e0e1e257bc3daf91e9ca839b0a9c
+frontend ee48716a98658aeec15b5a704820a58afca214cd

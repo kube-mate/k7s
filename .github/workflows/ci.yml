@@ -40,28 +40,28 @@ jobs:
           done < versions.lock
       - name: checkout k7s-deps
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-deps, path: crates/k7s-deps, ref: "${{ steps.pins.outputs.deps }}" }
+        with: { repository: kube-mate/k7s-deps, path: crates/k7s-deps, ref: "${{ steps.pins.outputs.deps }}" }
       - name: checkout k7s-core
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-core, path: crates/k7s-core, ref: "${{ steps.pins.outputs.core }}" }
+        with: { repository: kube-mate/k7s-core, path: crates/k7s-core, ref: "${{ steps.pins.outputs.core }}" }
       - name: checkout k7s-commands
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-commands, path: crates/k7s-commands, ref: "${{ steps.pins.outputs.commands }}" }
+        with: { repository: kube-mate/k7s-commands, path: crates/k7s-commands, ref: "${{ steps.pins.outputs.commands }}" }
       - name: checkout k7s-server
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-server, path: crates/k7s-server, ref: "${{ steps.pins.outputs.server }}" }
+        with: { repository: kube-mate/k7s-server, path: crates/k7s-server, ref: "${{ steps.pins.outputs.server }}" }
       - name: checkout k7s-desktop
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-desktop, path: crates/k7s-desktop, ref: "${{ steps.pins.outputs.desktop }}" }
+        with: { repository: kube-mate/k7s-desktop, path: crates/k7s-desktop, ref: "${{ steps.pins.outputs.desktop }}" }
       - name: checkout k7s-ios
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-ios, path: crates/k7s-ios, ref: "${{ steps.pins.outputs.ios }}" }
+        with: { repository: kube-mate/k7s-ios, path: crates/k7s-ios, ref: "${{ steps.pins.outputs.ios }}" }
       - name: checkout k7s-android
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-android, path: crates/k7s-android, ref: "${{ steps.pins.outputs.android }}" }
+        with: { repository: kube-mate/k7s-android, path: crates/k7s-android, ref: "${{ steps.pins.outputs.android }}" }
       - name: checkout k7s-frontend
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-frontend, path: frontend, ref: "${{ steps.pins.outputs.frontend }}" }
+        with: { repository: kube-mate/k7s-frontend, path: frontend, ref: "${{ steps.pins.outputs.frontend }}" }
 
       - name: write aggregation root Cargo.toml
         run: |
@@ -79,16 +79,16 @@ jobs:
             "crates/k7s-android",
           ]
 
-          [patch."https://github.com/yi-nology/k7s-deps.git"]
+          [patch."https://github.com/kube-mate/k7s-deps.git"]
           k7s-deps = { path = "crates/k7s-deps" }
 
-          [patch."https://github.com/yi-nology/k7s-core.git"]
+          [patch."https://github.com/kube-mate/k7s-core.git"]
           k7s-core = { path = "crates/k7s-core" }
 
-          [patch."https://github.com/yi-nology/k7s-commands.git"]
+          [patch."https://github.com/kube-mate/k7s-commands.git"]
           k7s-commands = { path = "crates/k7s-commands" }
 
-          [patch."https://github.com/yi-nology/k7s-server.git"]
+          [patch."https://github.com/kube-mate/k7s-server.git"]
           k7s-server = { path = "crates/k7s-server" }
 
           [profile.release]
@@ -157,7 +157,7 @@ jobs:
             echo "$name=$sha" >> "$GITHUB_OUTPUT"
           done < versions.lock
       - uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-frontend, path: frontend, ref: "${{ steps.pins.outputs.frontend }}" }
+        with: { repository: kube-mate/k7s-frontend, path: frontend, ref: "${{ steps.pins.outputs.frontend }}" }
       - uses: pnpm/action-setup@v6
         with: { version: 10 }
       - uses: actions/setup-node@v7
@@ -201,28 +201,28 @@ jobs:
           done < versions.lock
       - name: checkout k7s-deps
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-deps, path: crates/k7s-deps, ref: "${{ steps.pins.outputs.deps }}" }
+        with: { repository: kube-mate/k7s-deps, path: crates/k7s-deps, ref: "${{ steps.pins.outputs.deps }}" }
       - name: checkout k7s-core
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-core, path: crates/k7s-core, ref: "${{ steps.pins.outputs.core }}" }
+        with: { repository: kube-mate/k7s-core, path: crates/k7s-core, ref: "${{ steps.pins.outputs.core }}" }
       - name: checkout k7s-commands
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-commands, path: crates/k7s-commands, ref: "${{ steps.pins.outputs.commands }}" }
+        with: { repository: kube-mate/k7s-commands, path: crates/k7s-commands, ref: "${{ steps.pins.outputs.commands }}" }
       - name: checkout k7s-server
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-server, path: crates/k7s-server, ref: "${{ steps.pins.outputs.server }}" }
+        with: { repository: kube-mate/k7s-server, path: crates/k7s-server, ref: "${{ steps.pins.outputs.server }}" }
       - name: checkout k7s-desktop
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-desktop, path: crates/k7s-desktop, ref: "${{ steps.pins.outputs.desktop }}" }
+        with: { repository: kube-mate/k7s-desktop, path: crates/k7s-desktop, ref: "${{ steps.pins.outputs.desktop }}" }
       - name: checkout k7s-ios
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-ios, path: crates/k7s-ios, ref: "${{ steps.pins.outputs.ios }}" }
+        with: { repository: kube-mate/k7s-ios, path: crates/k7s-ios, ref: "${{ steps.pins.outputs.ios }}" }
       - name: checkout k7s-android
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-android, path: crates/k7s-android, ref: "${{ steps.pins.outputs.android }}" }
+        with: { repository: kube-mate/k7s-android, path: crates/k7s-android, ref: "${{ steps.pins.outputs.android }}" }
       - name: checkout k7s-frontend
         uses: actions/checkout@v7
-        with: { repository: yi-nology/k7s-frontend, path: frontend, ref: "${{ steps.pins.outputs.frontend }}" }
+        with: { repository: kube-mate/k7s-frontend, path: frontend, ref: "${{ steps.pins.outputs.frontend }}" }
 
       - name: write aggregation root Cargo.toml
         run: |
@@ -239,16 +239,16 @@ jobs:
             "crates/k7s-android",
           ]
 
-          [patch."https://github.com/yi-nology/k7s-deps.git"]
+          [patch."https://github.com/kube-mate/k7s-deps.git"]
           k7s-deps = { path = "crates/k7s-deps" }
 
-          [patch."https://github.com/yi-nology/k7s-core.git"]
+          [patch."https://github.com/kube-mate/k7s-core.git"]
           k7s-core = { path = "crates/k7s-core" }
 
-          [patch."https://github.com/yi-nology/k7s-commands.git"]
+          [patch."https://github.com/kube-mate/k7s-commands.git"]
           k7s-commands = { path = "crates/k7s-commands" }
 
-          [patch."https://github.com/yi-nology/k7s-server.git"]
+          [patch."https://github.com/kube-mate/k7s-server.git"]
           k7s-server = { path = "crates/k7s-server" }
 
           [profile.release]

@@ -16,7 +16,7 @@
 
 1. 克隆仓库
 ```bash
-git clone https://github.com/your-org/k7s.git
+git clone https://github.com/kube-mate/k7s.git
 cd k7s
 ```
 

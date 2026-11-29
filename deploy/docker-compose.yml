@@ -17,7 +17,7 @@
 
 services:
   k7s:
-    image: ghcr.io/yi-nology/k7s:latest
+    image: ghcr.io/kube-mate/k7s:latest
     build:
       context: .
       dockerfile: Dockerfile

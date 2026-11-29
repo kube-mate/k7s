@@ -360,7 +360,7 @@ fn selector_matches(labels: &BTreeMap<String, String>, sel: &LabelSelector) -> b
 - Create: `scripts/sync-repos.sh`、`scripts/set-version.sh`、`scripts/check-versions.sh`
 - Modify: `Makefile`
 
-- [ ] sync-repos.sh：`for name in deps core commands server desktop ios android; do git subtree split --prefix=crates/k7s-$name -b sync/k7s-$name && git push git@github.com:yi-nology/k7s-$name.git sync/k7s-$name:main; done`；frontend 若为独立 checkout 则 `git -C frontend push`（实施时以 `ls frontend/.git crates/*/.git` 实测为准，两种情形都兼容）；`--dry-run` 参数只打印不推
+- [ ] sync-repos.sh：`for name in deps core commands server desktop ios android; do git subtree split --prefix=crates/k7s-$name -b sync/k7s-$name && git push git@github.com:kube-mate/k7s-$name.git sync/k7s-$name:main; done`；frontend 若为独立 checkout 则 `git -C frontend push`（实施时以 `ls frontend/.git crates/*/.git` 实测为准，两种情形都兼容）；`--dry-run` 参数只打印不推
 - [ ] set-version.sh `<ver>`：sed 全部 `crates/*/Cargo.toml` 的 `^version` + `frontend/package.json` + `frontend/src-tauri?/tauri.conf.json`（存在才改）+ 提示运行 `cargo update -w` 刷 lock
 - [ ] check-versions.sh：断言 7 个 crate version 两两一致（k7s-deps 除外）+ Cargo.lock 中 k7s-* 版本与 manifest 一致；不一致非零退出
 - [ ] Makefile：`sync-repos`、`set-version VER=`、`check-versions` 三个 target

@@ -23,7 +23,7 @@
 
 ### 桌面版（推荐）
 
-从 [Releases](https://github.com/yi-nology/k7s/releases) 下载对应平台安装包：
+从 [Releases](https://github.com/kube-mate/k7s/releases) 下载对应平台安装包：
 
 | 平台 | 文件 |
 |---|---|
@@ -43,7 +43,7 @@
 
 ```bash
 # 下载静态二进制（musl 编译，无任何系统依赖，Linux 通吃）
-curl -LO https://github.com/yi-nology/k7s/releases/download/v0.7.2/k7s-web-0.7.2-linux-x86_64-musl
+curl -LO https://github.com/kube-mate/k7s/releases/download/v0.7.2/k7s-web-0.7.2-linux-x86_64-musl
 chmod +x k7s-web-0.7.2-linux-x86_64-musl
 ./k7s-web-0.7.2-linux-x86_64-musl --port 7180
 ```
@@ -56,7 +56,7 @@ chmod +x k7s-web-0.7.2-linux-x86_64-musl
 docker run -d --name k7s \
   -p 7180:8080 \
   -v ~/.kube/config:/home/k7s/.kube/config:ro \
-  ghcr.io/yi-nology/k7s:latest
+  ghcr.io/kube-mate/k7s:latest
 ```
 
 ## 2. 连接集群

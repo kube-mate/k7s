@@ -18,7 +18,7 @@ jobs:
       - name: checkout k7s-frontend
         uses: actions/checkout@v7
         with:
-          repository: yi-nology/k7s-frontend
+          repository: kube-mate/k7s-frontend
           path: k7s-frontend
 
       - name: setup Node
@@ -52,25 +52,25 @@ jobs:
       - name: checkout k7s-server
         uses: actions/checkout@v7
         with:
-          repository: yi-nology/k7s-server
+          repository: kube-mate/k7s-server
           path: k7s-server
 
       - name: checkout k7s-core
         uses: actions/checkout@v7
         with:
-          repository: yi-nology/k7s-core
+          repository: kube-mate/k7s-core
           path: k7s-core
 
       - name: checkout k7s-deps
         uses: actions/checkout@v7
         with:
-          repository: yi-nology/k7s-deps
+          repository: kube-mate/k7s-deps
           path: k7s-deps
 
       - name: checkout k7s-commands
         uses: actions/checkout@v7
         with:
-          repository: yi-nology/k7s-commands
+          repository: kube-mate/k7s-commands
           path: k7s-commands
 
       - name: download frontend artifact
@@ -96,13 +96,13 @@ jobs:
               "crates/k7s-server",
           ]
 
-          [patch."https://github.com/yi-nology/k7s-deps.git"]
+          [patch."https://github.com/kube-mate/k7s-deps.git"]
           k7s-deps = { path = "crates/k7s-deps" }
 
-          [patch."https://github.com/yi-nology/k7s-core.git"]
+          [patch."https://github.com/kube-mate/k7s-core.git"]
           k7s-core = { path = "crates/k7s-core" }
 
-          [patch."https://github.com/yi-nology/k7s-commands.git"]
+          [patch."https://github.com/kube-mate/k7s-commands.git"]
           k7s-commands = { path = "crates/k7s-commands" }
           EOF
 
@@ -131,7 +131,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/yi-nology/k7s
+          images: ghcr.io/kube-mate/k7s
           tags: |
             type=ref,event=tag
             type=semver,pattern={{version}}
