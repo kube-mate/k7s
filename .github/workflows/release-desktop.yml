@@ -209,6 +209,10 @@ jobs:
           } > squashfs-root/AppRun
           chmod +x squashfs-root/AppRun squashfs-root/AppRun.wrapped
 
+          # 新版 appimagetool 校验 AppDir 权限：--appimage-extract 解出的目录默认
+          # 0700，会以 "Permission denied for other users" 直接拒打包。
+          chmod -R a+rX squashfs-root
+
           # 重新打包
           /tmp/appimagetool squashfs-root \
             "$GITHUB_WORKSPACE/k7s-desktop/target/release/bundle/appimage/k7s-$VER-linux-x86_64-glibc231.AppImage"
